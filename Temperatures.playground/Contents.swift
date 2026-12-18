@@ -24,3 +24,26 @@ for temperature in [4, 5, 12, 13, 24, 25] {
     print("\(temperature) C: ", terminator: "")
     displayTemperature(celsius: temperature)
 }
+
+func analyzeTemperatures(minimum: Int, maximum: Int) {
+    if minimum > maximum {
+        print("The minimum temperature cannot be greater than the maximum.")
+        return
+    }
+
+    var temperatureTotal = 0.0
+    var numberOfTemperatures = 0
+
+    for temperature in minimum...maximum {
+        print("\(temperature) C: ", terminator: "")
+        displayTemperature(celsius: temperature)
+        temperatureTotal += Double(temperature)
+        numberOfTemperatures += 1
+    }
+
+    let average = temperatureTotal / Double(numberOfTemperatures)
+    print("Average temperature: \(average) C")
+}
+
+print("\nTemperature range")
+analyzeTemperatures(minimum: 0, maximum: 30)
